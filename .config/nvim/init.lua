@@ -9,6 +9,7 @@ require('config.lazy')
 
 -- Set global options
 require('config.options')
+require('config.filetypes')
 
 -- Load diagnostic configuration
 require('config.diagnostic')
