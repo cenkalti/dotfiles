@@ -105,29 +105,10 @@
     "enabled": false,
     "failIfUnavailable": true,
     "autoAllowBashIfSandboxed": true,
-    "network": {
-      "allowedDomains": [
-        "api.anthropic.com",
-        "registry.npmjs.org",
-        "pypi.org",
-        "files.pythonhosted.org",
-        "proxy.golang.org",
-        "sum.golang.org",
-        "github.com",
-        "api.github.com",
-        "objects.githubusercontent.com",
-        "raw.githubusercontent.com"
-      ]
-    },
     "filesystem": {
-      "allowWrite": [
-        "~/.work",
-        "~/projects",
-        "~/go",
-        "~/Library/Caches/go-build"
-      ],
       "denyWrite": [
         "~/.ssh",
+        "~/.tsh",
         "~/.aws",
         "~/.config/gh",
         "~/Library/Keychains",
