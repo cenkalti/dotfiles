@@ -58,6 +58,8 @@ function M.setup(config)
         { mods = 'SUPER', key = 'y', action = wezterm.action.EmitEvent('work-pane-to-agent') },
         { mods = 'SUPER|SHIFT', key = 'y', action = wezterm.action.EmitEvent('work-pane-to-new-agent') },
         { mods = 'SUPER', key = 'b', action = wezterm.action.EmitEvent('work-show-browser') },
+        -- ⌘.: jump to the first agent tab with a 🔔, else the first with a ✅.
+        { mods = 'SUPER', key = '.', action = wezterm.action.EmitEvent('work-jump-attention') },
         -- ⌘G / ⌘E / ⌘T open lazygit, nvim and a shell for the agent in the
         -- current pane, as tmux windows inside that agent's own session shown
         -- in the agent's own tab — identically whether the agent is on this
