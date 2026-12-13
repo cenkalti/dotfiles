@@ -8,7 +8,7 @@
   "externalEditor": "nvim",
   "steeringMode": "all",
   "showCacheMissNotices": true,
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.6.0",
   "theme": "dark",
   "packages": [
     "../../projects/harness",
@@ -17,5 +17,9 @@
     "npm:pi-nvim",
     "npm:pi-web-access"
   ],
-  "tuiMode": "fullscreen"
+  "tuiMode": "fullscreen",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "41.0.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.45.0"
+  }
 }
