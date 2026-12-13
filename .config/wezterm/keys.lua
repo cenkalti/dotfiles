@@ -39,6 +39,8 @@ function M.setup(config)
             action = wezterm.action.ShowLauncherArgs({ title = 'Projects', flags = 'FUZZY|LAUNCH_MENU_ITEMS' }),
         },
         { mods = 'SUPER', key = 'o', action = wezterm.action.ShowTabNavigator },
+        -- ⌘;: jump back to the previously active tab.
+        { mods = 'SUPER', key = ';', action = wezterm.action.ActivateLastTab },
         { mods = 'SHIFT|ALT', key = '{', action = wezterm.action.MoveTabRelative(-1) },
         { mods = 'SHIFT|ALT', key = '}', action = wezterm.action.MoveTabRelative(1) },
         {
