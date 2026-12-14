@@ -39,7 +39,16 @@
       "mcp__claude_ai_Gmail__search_threads",
       "mcp__claude_ai_Google_Calendar__list_events",
       "mcp__calendar-sync__sync_calendar",
-      "mcp__plugin_work_artifact__record_artifact"
+      "mcp__plugin_work_artifact__record_artifact",
+      "Bash(git commit *)",
+      "Bash(git stash)",
+      "Bash(git stash push *)",
+      "Bash(git stash apply *)",
+      "Bash(git rebase --abort)",
+      "Bash(git rebase --continue)",
+      "Bash(git rebase --skip)",
+      "Bash(git merge --ff-only *)",
+      "Bash(git pull --ff-only *)"
     ],
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable"
