@@ -9,7 +9,6 @@ require('config.lazy')
 
 -- Set global options
 require('config.options')
-require('config.filetypes')
 
 -- Load diagnostic configuration
 require('config.diagnostic')
@@ -20,4 +19,3 @@ require('config.auto_commands')
 
 -- Load custom highlights
 require('field_receiver')
-require('go_imports')

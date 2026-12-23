@@ -1,73 +1,15 @@
 {
-  "askUserQuestionTimeout": "never",
+  "cleanupPeriodDays": 9999,
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
   },
-  "autoCompactEnabled": true,
-  "autoMemoryEnabled": false,
-  "cleanupPeriodDays": 9999,
-  "disableAgentView": true,
-  "editorMode": "normal",
-  "effortLevel": "xhigh",
-  "enabledPlugins": {
-    "antithesis@antithesis": true,
-    "claude-security@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "harness@harness": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "sandik@sandik": true,
-    "skill-creator@claude-plugins-official": true,
-    "teleport@harness-teleport": true,
-    "typesafe@typesafe-ai": true,
-    "understand-anything@understand-anything": true
-  },
-  "env": {
-    "CLAUDE_AFK_TIMEOUT_MS": "3600000",
-    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
-    "CLAUDE_CODE_AUTO_CONNECT_IDE": "false",
-    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
-  },
-  "extraKnownMarketplaces": {
-    "antithesis": {
-      "source": {
-        "repo": "antithesishq/antithesis-plugin",
-        "source": "github"
-      }
-    },
-    "harness": {
-      "source": {
-        "path": "/Users/cenk/projects/harness",
-        "source": "directory"
-      }
-    },
-    "harness-teleport": {
-      "source": {
-        "path": "/Users/cenk/projects/harness-teleport",
-        "source": "directory"
-      }
-    },
-    "sandik": {
-      "source": {
-        "source": "git",
-        "url": "git@github.com:ermeydani/sandik.git"
-      }
-    },
-    "typesafe-ai": {
-      "source": {
-        "repo": "typesafe-ai/skills",
-        "source": "github"
-      }
-    },
-    "understand-anything": {
-      "source": {
-        "repo": "Egonex-AI/Understand-Anything",
-        "source": "github"
-      }
-    }
-  },
-  "hooks": {},
   "permissions": {
     "allow": [
       "Bash(task set-status *)",
@@ -77,58 +19,90 @@
       "Bash(task ls *)",
       "Bash(gh search *)",
       "WebSearch",
-      "WebFetch",
+      "WebFetch(domain:docs.claude.com)",
       "Bash(go test *)",
       "Bash(go install *)",
-      "mcp__plugin_harness_ground__ground",
-      "mcp__plugin_harness_grill__grill_search",
-      "mcp__plugin_harness_grill__grill_save_session",
-      "mcp__plugin_harness_task__create_task",
-      "mcp__plugin_harness_task__list_tasks",
-      "mcp__plugin_harness_task__set_task_status",
-      "mcp__plugin_harness_task__task_tree",
-      "mcp__plugin_harness_session__set_phase",
-      "Read(/Users/cenk/.harness/**)",
-      "Read(/Users/cenk/.harness/schemas/**)",
-      "Read(/Users/cenk/projects/teleport/**)",
-      "Read(/tmp/**)",
-      "Read(/Users/cenk/go/pkg/mod/**)",
-      "Read(/Users/cenk/projects/**)",
-      "mcp__claude_ai_Gmail__search_threads",
-      "mcp__claude_ai_Google_Calendar__list_events",
-      "mcp__calendar-sync__sync_calendar",
-      "mcp__plugin_harness_artifact__record_artifact",
-      "Bash(git commit *)",
-      "Bash(git stash)",
-      "Bash(git stash push *)",
-      "Bash(git stash apply *)",
-      "Bash(git rebase --abort)",
-      "Bash(git rebase --continue)",
-      "Bash(git rebase --skip)",
-      "Bash(git merge --ff-only *)",
-      "Bash(git pull --ff-only *)"
+      "mcp__plugin_work_ground__ground",
+      "mcp__plugin_work_grill__grill_search",
+      "mcp__plugin_work_grill__grill_save_session",
+      "mcp__plugin_work_task__create_task",
+      "mcp__plugin_work_task__list_tasks",
+      "mcp__plugin_work_task__set_task_status",
+      "mcp__plugin_work_task__task_tree",
+      "mcp__plugin_work_session__set_phase",
+      "WebFetch(domain:cmux.com)",
+      "Read(//Users/cenk/.work/**)",
+      "Read(//Users/cenk/.work/schemas/**)",
+      "mcp__claude_ai_Gmail__search_threads"
     ],
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable"
   },
-  "preferredNotifChannel": "auto",
-  "remoteControlAtStartup": false,
+  "model": "opus[1m]",
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "agent statusline"
+  },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "work@work-dev": true,
+    "harness-teleport@harness-teleport": true,
+    "frontend-design@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "work-dev": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/cenk/projects/harness"
+      }
+    },
+    "harness-teleport": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/cenk/projects/harness-teleport"
+      }
+    }
+  },
   "sandbox": {
-    "autoAllowBashIfSandboxed": true,
     "enabled": false,
     "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "network": {
+      "allowedDomains": [
+        "api.anthropic.com",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "proxy.golang.org",
+        "sum.golang.org",
+        "github.com",
+        "api.github.com",
+        "objects.githubusercontent.com",
+        "raw.githubusercontent.com"
+      ]
+    },
     "filesystem": {
-      "denyRead": [
-        "~/.ssh",
-        "~/.aws",
-        "~/.config/gh",
-        "~/Library/Keychains",
-        "~/.netrc",
-        "~/.pgpass"
+      "allowWrite": [
+        "~/.work",
+        "~/projects",
+        "~/go",
+        "~/Library/Caches/go-build"
       ],
       "denyWrite": [
         "~/.ssh",
-        "~/.tsh",
         "~/.aws",
         "~/.config/gh",
         "~/Library/Keychains",
@@ -136,17 +110,24 @@
         "~/.pgpass",
         "~/.zshrc",
         "~/.bashrc"
+      ],
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.config/gh",
+        "~/Library/Keychains",
+        "~/.netrc",
+        "~/.pgpass"
       ]
     }
   },
-  "skipAutoPermissionPrompt": true,
-  "skipWorkflowUsageWarning": true,
-  "statusLine": {
-    "command": "agent statusline",
-    "type": "command"
-  },
-  "theme": "dark",
+  "effortLevel": "xhigh",
+  "autoUpdatesChannel": "stable",
+  "minimumVersion": "2.1.153",
   "tui": "fullscreen",
-  "useAutoModeDuringPlan": true,
-  "verbose": false
+  "autoMemoryEnabled": false,
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "useAutoModeDuringPlan": true
 }

@@ -1,6 +1,6 @@
 # cenkalti's dotfiles
 
-A **bare** git repo at `~/projects/dotfiles.git` with `$HOME` registered as its single linked worktree. `$HOME/.git` is a one-line gitfile pointing into the bare repo, so plain `git` commands run from anywhere under `$HOME` operate on the dotfiles.
+The repo is checked out as a normal clone at `~/projects/dotfiles`, with `$HOME` registered as a linked git worktree of the same repo. Both worktrees stay on `master`; commits from either advance the branch and the other catches up with `git reset --hard`.
 
 ## Installation
 
@@ -12,19 +12,18 @@ export REPO="git@github.com:cenkalti/dotfiles"
 curl 'https://raw.githubusercontent.com/cenkalti/dotfiles/master/.install.sh' | bash
 ```
 
-The bootstrap seeds the index but does **not** write files into `$HOME`, so it never clobbers configs already there. Deploy the tracked files afterward:
-```sh
-git -C ~ checkout .          # deploy everything (overwrites existing files)
-# or, to keep any files already present:
-git -C ~ checkout-index -a   # only write files that don't exist yet
-```
-
 ## Usage
 
-Plain `git` works from `$HOME`:
+Plain `git` works from either worktree:
 ```sh
 cd ~
 git add .vimrc
 git commit -m "add .vimrc file"
 git push
+```
+
+After a commit in one worktree, refresh the other:
+```sh
+git -C ~ reset --hard                    # refresh $HOME
+git -C ~/projects/dotfiles reset --hard  # refresh main checkout
 ```

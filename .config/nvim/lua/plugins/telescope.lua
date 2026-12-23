@@ -46,26 +46,6 @@ return {
                 end,
                 desc = 'Find Files',
             },
-            {
-                -- `workspace` is a symlink in the cwd, and is usually gitignored, so
-                -- skip ignore rules and follow links to list the files behind it.
-                '<leader>fw',
-                function()
-                    local dir = vim.fn.getcwd() .. '/workspace'
-                    if vim.fn.isdirectory(dir) == 0 then
-                        vim.notify('No workspace directory in ' .. vim.fn.getcwd(), vim.log.levels.WARN)
-                        return
-                    end
-                    builtin.find_files({
-                        prompt_title = 'Workspace Files',
-                        cwd = dir,
-                        no_ignore = true,
-                        hidden = true,
-                        follow = true,
-                    })
-                end,
-                desc = 'Find Files (workspace)',
-            },
             { '<leader>fg', "<cmd>lua require('telescope.builtin').git_files()<CR>", desc = 'Git Files' },
             { '<leader>fm', "<cmd>lua require('telescope.builtin').git_status()<CR>", desc = 'Git Files (Modified)' },
             { '<leader>fl', "<cmd>lua require('telescope.builtin').live_grep()<CR>", desc = 'Live Grep' },
@@ -104,26 +84,6 @@ return {
                 '<leader>fS',
                 "<cmd>lua require('telescope.builtin').lsp_workspace_symbols()<CR>",
                 desc = 'LSP Workspace Symbols',
-            },
-            {
-                -- Re-queries the server on every keystroke, so the server's own matcher
-                -- does the filtering. gopls returns nothing for the empty query <leader>fS
-                -- sends, so seed the prompt with the word under the cursor. Telescope has no
-                -- capability check on this picker, so warn rather than show an empty list.
-                '<leader>fW',
-                function()
-                    local bufnr = vim.api.nvim_get_current_buf()
-                    local supported = false
-                    for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
-                        supported = supported or client:supports_method('workspace/symbol', bufnr)
-                    end
-                    if not supported then
-                        vim.notify('No LSP client here supports workspace/symbol', vim.log.levels.WARN)
-                        return
-                    end
-                    builtin.lsp_dynamic_workspace_symbols({ default_text = vim.fn.expand('<cword>') })
-                end,
-                desc = 'LSP Workspace Symbols (dynamic)',
             },
             {
                 '<leader>fp',

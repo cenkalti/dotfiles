@@ -1,5 +1,3 @@
-hs.menuIcon(true)
-
 -- Reload config on keypress
 hs.hotkey.bind({ 'cmd', 'alt', 'ctrl' }, 'R', function()
     hs.reload()
@@ -15,14 +13,11 @@ spoon.VoiceToText:start()
 
 hs.loadSpoon('NoLED')
 
-hs.loadSpoon('Harness')
-spoon.Harness:start()
+hs.loadSpoon('Work')
+spoon.Work:start()
 
--- Disabled on cenk-macbookpro; other hosts still get the menubar item.
-if hs.host.localizedName() ~= 'cenk-macbookpro' then
-    hs.loadSpoon('ClaudeUsage')
-    spoon.ClaudeUsage:start()
-end
+hs.loadSpoon('ClaudeUsage')
+spoon.ClaudeUsage:start()
 
 -- Volume control with visual feedback
 local function adjustVolume(delta)

@@ -1,3 +1,0 @@
-package chi
-
-func F() {}

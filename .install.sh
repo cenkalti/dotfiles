@@ -1,35 +1,24 @@
-#!/bin/bash
-# `set -e` from the shebang is ignored under `curl ... | bash`, so set it here.
-set -euo pipefail
-git clone --bare "$REPO" "$HOME/projects/dotfiles.git"
-cd "$HOME/projects/dotfiles.git"
+#!/bin/bash -e
+git clone "$REPO" "$HOME/projects/dotfiles"
+cd "$HOME/projects/dotfiles"
 
-# Register $HOME as the single worktree. git worktree add refuses non-empty
-# paths, so add at a temp path and relocate the gitfile to $HOME.
+# git worktree add refuses non-empty paths, so create at a temp path and relocate
+# to register $HOME as a linked worktree of the same repo.
 TMP=$(mktemp -d -t dotfiles-home-wt)
 rmdir "$TMP"
 git worktree add -f --no-checkout "$TMP" master
 META_ID=$(basename "$TMP")
-mv "worktrees/$META_ID" "worktrees/home"
+mv ".git/worktrees/$META_ID" ".git/worktrees/home"
 mv "$TMP/.git" "$HOME/.git"
 rmdir "$TMP"
-printf 'gitdir: %s/projects/dotfiles.git/worktrees/home\n' "$HOME" > "$HOME/.git"
-printf '%s/.git\n' "$HOME" > "worktrees/home/gitdir"
+printf 'gitdir: %s/projects/dotfiles/.git/worktrees/home\n' "$HOME" > "$HOME/.git"
+printf '%s/.git\n' "$HOME" > ".git/worktrees/home/gitdir"
 
-# Per-worktree config: override the bare flag for $HOME and skip
-# fsmonitor/untracked-cache thrash over the full home directory.
+# Per-worktree config so $HOME doesn't trip fsmonitor or list thousands of untracked.
 git config extensions.worktreeConfig true
-git -C "$HOME" config --worktree core.bare false
 git -C "$HOME" config --worktree core.fsmonitor false
 git -C "$HOME" config --worktree core.untrackedCache false
 git -C "$HOME" config --worktree status.showUntrackedFiles no
-
-# Configure remote tracking. A bare clone only sets remote.origin.url, so plain
-# `git push`/`git pull` from $HOME would have no upstream without these.
-git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
-git config branch.master.remote origin
-git config branch.master.merge refs/heads/master
-git fetch origin
 
 # Seed the $HOME worktree's index from HEAD without overwriting working-tree files.
 git -C "$HOME" reset

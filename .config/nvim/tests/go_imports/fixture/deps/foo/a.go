@@ -1,3 +1,0 @@
-package bar
-
-func F() {}
