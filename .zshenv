@@ -113,7 +113,7 @@ nvim() {
             # a tty brings up a full UI before it gets to the RPC: about a second
             # per call, and it paints an alternate-screen sequence over the very
             # terminal it was probing from. Both measured.
-            local base="$HOME/.work/run/nvim-wez-${window_id}" n=1
+            local base="$HOME/.harness/run/nvim-wez-${window_id}" n=1
             socket="${base}.sock"
             while [[ -S "$socket" ]] && \
                 command nvim --headless --server "$socket" --remote-expr '1' >/dev/null 2>&1; do

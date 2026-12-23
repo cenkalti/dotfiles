@@ -67,7 +67,7 @@ require('workspace_mru').setup()
 require('default_workspace').setup()
 require('respawn_window').setup()
 require('status').setup()
-require('work').setup()
+require('harness').setup()
 
 -- and finally, return the configuration to wezterm
 return config

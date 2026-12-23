@@ -46,7 +46,7 @@ end
 -- open_file hands the file to open-in-nvim, naming the pane we are acting for.
 --
 -- This used to work the editor out here, two ways and both window-scoped: build
--- ~/.work/run/nvim-wez-<window_id>.sock, and scan the window's tabs for one with
+-- ~/.harness/run/nvim-wez-<window_id>.sock, and scan the window's tabs for one with
 -- a pane whose foreground process is nvim. Each assumed one editor per WezTerm
 -- window, which stopped being true when agents became tabs — a window holds
 -- several, so the socket named the window's *first* editor and the scan returned

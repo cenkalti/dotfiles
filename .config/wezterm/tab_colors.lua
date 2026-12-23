@@ -75,10 +75,10 @@ local function dim_color(hex, factor)
     )
 end
 
--- What an agent is doing is the harness's question, so work.lua answers it
+-- What an agent is doing is the harness's question, so harness.lua answers it
 -- (M.wants_attention, M.attention_state); this file only draws the answer.
 -- pcall'd so the tab bar still paints on a machine without the harness checkout.
-local has_work, work = pcall(require, 'work')
+local has_work, work = pcall(require, 'harness')
 
 local function wants_attention(pane)
     return has_work and work.wants_attention(pane) or false
@@ -129,7 +129,7 @@ local function setup()
     wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
         local pane = tab.active_pane
         local vars = pane.user_vars or {}
-        local handle = vars.work_handle or ''
+        local handle = vars.harness_handle or ''
 
         -- The tab names the agent, fully qualified, "@host" and all (INV-20,
         -- INV-28). Never abbreviated: raise tab_max_width rather than let a

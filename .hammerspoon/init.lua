@@ -15,8 +15,8 @@ spoon.VoiceToText:start()
 
 hs.loadSpoon('NoLED')
 
-hs.loadSpoon('Work')
-spoon.Work:start()
+hs.loadSpoon('Harness')
+spoon.Harness:start()
 
 -- Disabled on cenk-macbookpro; other hosts still get the menubar item.
 if hs.host.localizedName() ~= 'cenk-macbookpro' then

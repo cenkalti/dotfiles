@@ -7,13 +7,13 @@ local function cwd_basename(cwd_uri)
     return cwd:match('([^/]+)/*$') or ''
 end
 
--- The agent's handle, from the work_handle user var that `agent attach-pane`
+-- The agent's handle, from the harness_handle user var that `agent attach-pane`
 -- tags on the pane it attaches (muxer.WriteAgentVars, or WriteRemoteAgentVars
 -- for an agent on another machine, where the value is host-qualified). Empty
 -- for any pane that is not an agent's.
 local function agent_handle(pane)
     local vars = pane and pane.user_vars
-    return vars and vars.work_handle or ''
+    return vars and vars.harness_handle or ''
 end
 
 function M.setup()
@@ -56,7 +56,7 @@ function M.setup()
         local left = (ok and ws ~= 'default' and ws) or ''
         pcall(window.set_left_status, window, left ~= '' and ' ' .. left .. ' ' or '')
 
-        -- Right status: the cwd basename. work_cwd first, because it is the
+        -- Right status: the cwd basename. harness_cwd first, because it is the
         -- only source for a remote agent — its path lives on the far host and
         -- is never reported as OSC 7. Deliberately not the other way round:
         -- OSC 7 sets the pane's *spawn* directory, so emitting a remote path
@@ -64,8 +64,9 @@ function M.setup()
         local basename = ''
         if pane then
             local okv, vars = pcall(pane.get_user_vars, pane)
-            if okv and vars and vars.work_cwd and vars.work_cwd ~= '' then
-                basename = vars.work_cwd:match('([^/]+)/*$') or ''
+            local vcwd = okv and vars and vars.harness_cwd or ''
+            if vcwd ~= '' then
+                basename = vcwd:match('([^/]+)/*$') or ''
             else
                 local okc, cwd = pcall(pane.get_current_working_dir, pane)
                 if okc then

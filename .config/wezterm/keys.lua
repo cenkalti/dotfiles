@@ -1,5 +1,5 @@
 local wezterm = require('wezterm')
-local work = require('work')
+local work = require('harness')
 
 local M = {}
 
@@ -53,15 +53,15 @@ function M.setup(config)
             }),
         },
         { mods = 'SUPER|ALT', key = 't', action = wezterm.action.EmitEvent('toggle-transparency') },
-        { mods = 'SUPER', key = 'd', action = wezterm.action.EmitEvent('work-toggle-dashboard') },
-        { mods = 'SUPER', key = 'i', action = wezterm.action.EmitEvent('work-toggle-pinned-agent') },
-        { mods = 'SUPER', key = 'a', action = wezterm.action.EmitEvent('work-toggle-agent') },
-        { mods = 'SUPER|SHIFT', key = 'a', action = wezterm.action.EmitEvent('work-pick-agent') },
-        { mods = 'SUPER', key = 'y', action = wezterm.action.EmitEvent('work-pane-to-agent') },
-        { mods = 'SUPER|SHIFT', key = 'y', action = wezterm.action.EmitEvent('work-pane-to-new-agent') },
-        { mods = 'SUPER', key = 'b', action = wezterm.action.EmitEvent('work-show-browser') },
+        { mods = 'SUPER', key = 'd', action = wezterm.action.EmitEvent('harness-toggle-dashboard') },
+        { mods = 'SUPER', key = 'i', action = wezterm.action.EmitEvent('harness-toggle-pinned-agent') },
+        { mods = 'SUPER', key = 'a', action = wezterm.action.EmitEvent('harness-toggle-agent') },
+        { mods = 'SUPER|SHIFT', key = 'a', action = wezterm.action.EmitEvent('harness-pick-agent') },
+        { mods = 'SUPER', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-agent') },
+        { mods = 'SUPER|SHIFT', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-new-agent') },
+        { mods = 'SUPER', key = 'b', action = wezterm.action.EmitEvent('harness-show-browser') },
         -- ⌘.: jump to the first agent tab with a 🔔, else the first with a ✅.
-        { mods = 'SUPER', key = '.', action = wezterm.action.EmitEvent('work-jump-attention') },
+        { mods = 'SUPER', key = '.', action = wezterm.action.EmitEvent('harness-jump-attention') },
         -- ⌘G / ⌘E / ⌘T open lazygit, nvim and a shell for the agent in the
         -- current pane, as tmux windows inside that agent's own session shown
         -- in the agent's own tab — identically whether the agent is on this
@@ -70,21 +70,21 @@ function M.setup(config)
         -- after. In a pane that is not an agent's, ⌘G and ⌘E spawn a plain
         -- local tab on the same ordering relative to the current tab, and ⌘T
         -- is the ordinary new tab.
-        -- Mechanism lives in the harness repo (wezterm/work.lua), because it
+        -- Mechanism lives in the harness repo (wezterm/harness.lua), because it
         -- knows about tmux session naming and how a host is reached.
-        { mods = 'SUPER', key = 'g', action = wezterm.action.EmitEvent('work-open-lazygit') },
-        { mods = 'SUPER', key = 'e', action = wezterm.action.EmitEvent('work-open-nvim') },
-        { mods = 'SUPER', key = 't', action = wezterm.action.EmitEvent('work-open-shell') },
+        { mods = 'SUPER', key = 'g', action = wezterm.action.EmitEvent('harness-open-lazygit') },
+        { mods = 'SUPER', key = 'e', action = wezterm.action.EmitEvent('harness-open-nvim') },
+        { mods = 'SUPER', key = 't', action = wezterm.action.EmitEvent('harness-open-shell') },
         -- Adding SHIFT is the escape hatch: always a native tab running the
         -- program here, never the agent's tmux. The one that matters is a
         -- remote agent, where the plain key puts the tool on the far host.
         -- The shell's is ⌥⇧T (left Option), since ⌘⇧T is the agent picker.
-        { mods = 'SUPER|SHIFT', key = 'g', action = wezterm.action.EmitEvent('work-open-lazygit-here') },
-        { mods = 'SUPER|SHIFT', key = 'e', action = wezterm.action.EmitEvent('work-open-nvim-here') },
-        { mods = 'SHIFT|ALT', key = 't', action = wezterm.action.EmitEvent('work-open-shell-here') },
+        { mods = 'SUPER|SHIFT', key = 'g', action = wezterm.action.EmitEvent('harness-open-lazygit-here') },
+        { mods = 'SUPER|SHIFT', key = 'e', action = wezterm.action.EmitEvent('harness-open-nvim-here') },
+        { mods = 'SHIFT|ALT', key = 't', action = wezterm.action.EmitEvent('harness-open-shell-here') },
         -- ⌘⇧T: the agent picker (`agent pick`, as ⌘⇧A) in a new tab — open
         -- an agent, create one, or pick the shell row for a plain login shell.
-        { mods = 'SUPER|SHIFT', key = 't', action = wezterm.action.EmitEvent('work-pick-agent') },
+        { mods = 'SUPER|SHIFT', key = 't', action = wezterm.action.EmitEvent('harness-pick-agent') },
         -- The file pickers moved off SUPER|SHIFT g/e to make room for the
         -- above. Nothing else wanted SUPER|ALT g/e.
         { mods = 'SUPER|ALT', key = 'e', action = wezterm.action.EmitEvent('file-picker-workspace') },
@@ -145,16 +145,32 @@ function M.setup(config)
             }),
         },
 
-        -- Jump to previous/next shell prompt
+        -- Jump to previous/next shell prompt — but only at a bare shell. On
+        -- the alternate screen (tmux, the dashboard, any TUI) there is no
+        -- WezTerm scrollback to jump through, and swallowing the key there
+        -- silently broke every program's own shift+↑/↓ (the dashboard's
+        -- todo and agent reorder), so it is passed through instead.
         {
             mods = 'SHIFT',
             key = 'UpArrow',
-            action = wezterm.action.ScrollToPrompt(-1),
+            action = wezterm.action_callback(function(win, pane)
+                if pane:is_alt_screen_active() then
+                    win:perform_action(wezterm.action.SendKey({ key = 'UpArrow', mods = 'SHIFT' }), pane)
+                else
+                    win:perform_action(wezterm.action.ScrollToPrompt(-1), pane)
+                end
+            end),
         },
         {
             mods = 'SHIFT',
             key = 'DownArrow',
-            action = wezterm.action.ScrollToPrompt(1),
+            action = wezterm.action_callback(function(win, pane)
+                if pane:is_alt_screen_active() then
+                    win:perform_action(wezterm.action.SendKey({ key = 'DownArrow', mods = 'SHIFT' }), pane)
+                else
+                    win:perform_action(wezterm.action.ScrollToPrompt(1), pane)
+                end
+            end),
         },
 
         -- "My AI shell" lived here on SUPER|SHIFT t, spawning
