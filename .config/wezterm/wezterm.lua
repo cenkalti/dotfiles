@@ -1,37 +1,9 @@
--- Pull in the wezterm API
+-- Keep this file minimal: config values and module wiring only.
+-- New behavior belongs in its own *.lua module with an M.setup() entry point,
+-- required from the setup block at the bottom.
+
 ---@type Wezterm
 local wezterm = require('wezterm')
-
-local function cwd_basename(cwd_uri)
-    local cwd = cwd_uri and cwd_uri.file_path or ''
-    return cwd:match('([^/]+)/*$') or ''
-end
-
-wezterm.on('format-window-title', function(tab, pane)
-    local basename = cwd_basename(pane.current_working_dir)
-    return basename ~= '' and basename or tab.active_pane.title
-end)
-
--- `agent jump` sets agent_jump to a unique timestamp on the target pane's tty after activating it, so raise the window to the foreground.
-wezterm.on('user-var-changed', function(window, _, name, value)
-    if name == 'agent_jump' and value ~= '' then
-        window:focus()
-    end
-end)
-
-wezterm.on('update-status', function(window, pane)
-    local workspace = window:active_workspace()
-    window:set_left_status(workspace ~= 'default' and ' ' .. workspace .. ' ' or '')
-
-    local basename = ''
-    if pane then
-        local ok, cwd = pcall(pane.get_current_working_dir, pane)
-        if ok then
-            basename = cwd_basename(cwd)
-        end
-    end
-    window:set_right_status(basename ~= '' and ' ' .. basename .. ' ' or '')
-end)
 
 -- This will hold the configuration.
 ---@class Config
@@ -51,12 +23,24 @@ config.font_rules = {
         font = wezterm.font('Monaspace Radon NF', { style = 'Normal', weight = 'Bold' }),
     },
 }
-config.font_size = 16.0
+config.font_size = 17.0
+config.line_height = 1.1
 config.window_frame = {
     font = wezterm.font('Roboto'),
-    font_size = 16.0,
+    font_size = 17.0,
 }
+-- The tab bar carries agent handles now, one tab per agent, so the default
+-- tab_max_width of 16 would truncate them — and a truncated handle is the one
+-- thing INV-28 forbids. Raise this rather than shortening a title if a longer
+-- handle ever stops fitting.
+config.tab_max_width = 32
+-- No new-tab button: agent tabs are minted by `agent open`, and a plain tab is
+-- cmd-t.
+config.show_new_tab_button_in_tab_bar = false
 config.quit_when_all_windows_are_closed = false
+-- Replaces WezTerm's default list. ssh/tsh are here so closing a remote or
+-- VM agent's tab (a view; the agent keeps running) does not ask either.
+config.skip_close_confirmation_for_processes_named = { 'bash', 'sh', 'zsh', 'tmux', 'ssh', 'tsh' }
 config.default_prog = { '/opt/homebrew/bin/zsh', '-li' }
 config.adjust_window_size_when_changing_font_size = false
 config.initial_cols = 120
@@ -77,9 +61,13 @@ require('transparency').setup(config)
 require('quake').setup(config)
 require('hyperlinks').setup()
 require('tab_colors').setup()
-require('tab_toggle').setup()
 require('file_picker').setup()
-require('work').setup()
+require('workspace_switcher').setup()
+require('workspace_mru').setup()
+require('default_workspace').setup()
+require('respawn_window').setup()
+require('status').setup()
+require('harness').setup()
 
 -- and finally, return the configuration to wezterm
 return config
