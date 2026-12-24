@@ -1,73 +1,15 @@
 {
-  "askUserQuestionTimeout": "never",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "autoCompactEnabled": true,
-  "autoMemoryEnabled": false,
   "cleanupPeriodDays": 9999,
-  "disableAgentView": true,
-  "editorMode": "normal",
-  "effortLevel": "xhigh",
-  "enabledPlugins": {
-    "antithesis@antithesis": true,
-    "claude-security@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "harness@harness": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "sandik@sandik": true,
-    "skill-creator@claude-plugins-official": true,
-    "teleport@harness-teleport": true,
-    "typesafe@typesafe-ai": true,
-    "understand-anything@understand-anything": true
-  },
   "env": {
     "CLAUDE_AFK_TIMEOUT_MS": "3600000",
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
     "CLAUDE_CODE_AUTO_CONNECT_IDE": "false",
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
   },
-  "extraKnownMarketplaces": {
-    "antithesis": {
-      "source": {
-        "repo": "antithesishq/antithesis-plugin",
-        "source": "github"
-      }
-    },
-    "harness": {
-      "source": {
-        "path": "/Users/cenk/projects/harness",
-        "source": "directory"
-      }
-    },
-    "harness-teleport": {
-      "source": {
-        "path": "/Users/cenk/projects/harness-teleport",
-        "source": "directory"
-      }
-    },
-    "sandik": {
-      "source": {
-        "source": "git",
-        "url": "git@github.com:ermeydani/sandik.git"
-      }
-    },
-    "typesafe-ai": {
-      "source": {
-        "repo": "typesafe-ai/skills",
-        "source": "github"
-      }
-    },
-    "understand-anything": {
-      "source": {
-        "repo": "Egonex-AI/Understand-Anything",
-        "source": "github"
-      }
-    }
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "hooks": {},
   "permissions": {
     "allow": [
       "Bash(task set-status *)",
@@ -111,21 +53,69 @@
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable"
   },
-  "preferredNotifChannel": "auto",
-  "remoteControlAtStartup": false,
+  "hooks": {},
+  "disableAgentView": true,
+  "statusLine": {
+    "type": "command",
+    "command": "agent statusline"
+  },
+  "enabledPlugins": {
+    "antithesis@antithesis": true,
+    "claude-security@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "harness@harness": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "sandik@sandik": true,
+    "skill-creator@claude-plugins-official": true,
+    "teleport@harness-teleport": true,
+    "typesafe@typesafe-ai": true,
+    "understand-anything@understand-anything": true,
+    "aws-core@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "antithesis": {
+      "source": {
+        "source": "github",
+        "repo": "antithesishq/antithesis-plugin"
+      }
+    },
+    "harness": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/cenk/projects/harness"
+      }
+    },
+    "harness-teleport": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/cenk/projects/harness-teleport"
+      }
+    },
+    "sandik": {
+      "source": {
+        "source": "git",
+        "url": "git@github.com:ermeydani/sandik.git"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "Egonex-AI/Understand-Anything"
+      }
+    }
+  },
   "sandbox": {
-    "autoAllowBashIfSandboxed": true,
     "enabled": false,
     "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
     "filesystem": {
-      "denyRead": [
-        "~/.ssh",
-        "~/.aws",
-        "~/.config/gh",
-        "~/Library/Keychains",
-        "~/.netrc",
-        "~/.pgpass"
-      ],
       "denyWrite": [
         "~/.ssh",
         "~/.tsh",
@@ -136,17 +126,28 @@
         "~/.pgpass",
         "~/.zshrc",
         "~/.bashrc"
+      ],
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.config/gh",
+        "~/Library/Keychains",
+        "~/.netrc",
+        "~/.pgpass"
       ]
     }
   },
-  "skipAutoPermissionPrompt": true,
-  "skipWorkflowUsageWarning": true,
-  "statusLine": {
-    "command": "agent statusline",
-    "type": "command"
-  },
-  "theme": "dark",
+  "effortLevel": "xhigh",
+  "askUserQuestionTimeout": "never",
   "tui": "fullscreen",
-  "useAutoModeDuringPlan": true,
-  "verbose": false
+  "autoMemoryEnabled": false,
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "editorMode": "normal",
+  "verbose": false,
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": true,
+  "remoteControlAtStartup": false,
+  "skipAutoPermissionPrompt": true,
+  "useAutoModeDuringPlan": true
 }
