@@ -181,15 +181,26 @@ function M.setup(config)
         -- of the letters, SUPER|SHIFT b/c/d/f/h/i/j/k/l/m/o/p/q/r/s/u/v/x/z
         -- are all unused.
 
-        -- Close current tab: skip confirmation when the pane title is one we trust.
-        -- Matching on title (set via OSC 0/2) rather than the foreground process avoids
-        -- the claude-versioned-shim basename and the LSP-server descendants under nvim.
+        -- Close current tab: skip confirmation for an agent's tab, or when the
+        -- pane title is one we trust. An agent tab is known by its harness_handle
+        -- user var, not its title: the tmux title is now "<handle> — <agent
+        -- title>" on every window of the session, so the old "lazygit"/"nvim"
+        -- titles no longer arrive. Closing an agent tab is harmless anyway —
+        -- the agent keeps running and `agent open` brings it back. For other
+        -- panes, matching on title (set via OSC 0/2) rather than the foreground
+        -- process avoids the claude-versioned-shim basename and the LSP-server
+        -- descendants under nvim.
         {
             mods = 'SUPER',
             key = 'w',
             action = wezterm.action_callback(function(window, pane)
+                local vars = pane:get_user_vars() or {}
+                local is_agent = (vars.harness_handle or '') ~= ''
                 local title = pane:get_title() or ''
-                window:perform_action(wezterm.action.CloseCurrentTab({ confirm = not skip_close_set[title] }), pane)
+                window:perform_action(
+                    wezterm.action.CloseCurrentTab({ confirm = not (is_agent or skip_close_set[title]) }),
+                    pane
+                )
             end),
         },
 
