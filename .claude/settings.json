@@ -83,13 +83,13 @@
     "harness": {
       "source": {
         "source": "directory",
-        "path": "/Users/cenk/projects/harness"
+        "path": "~/projects/harness"
       }
     },
     "harness-teleport": {
       "source": {
         "source": "directory",
-        "path": "/Users/cenk/projects/harness-teleport"
+        "path": "~/projects/harness-teleport"
       }
     },
     "sandik": {
