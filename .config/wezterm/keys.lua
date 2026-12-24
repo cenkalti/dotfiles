@@ -78,13 +78,9 @@ function M.setup(config)
         -- Adding SHIFT is the escape hatch: always a native tab running the
         -- program here, never the agent's tmux. The one that matters is a
         -- remote agent, where the plain key puts the tool on the far host.
-        -- The shell's is ⌥⇧T (left Option), since ⌘⇧T is the agent picker.
         { mods = 'SUPER|SHIFT', key = 'g', action = wezterm.action.EmitEvent('harness-open-lazygit-here') },
         { mods = 'SUPER|SHIFT', key = 'e', action = wezterm.action.EmitEvent('harness-open-nvim-here') },
-        { mods = 'SHIFT|ALT', key = 't', action = wezterm.action.EmitEvent('harness-open-shell-here') },
-        -- ⌘⇧T: the agent picker (`agent pick`, as ⌘⇧A) in a new tab — open
-        -- an agent, create one, or pick the shell row for a plain login shell.
-        { mods = 'SUPER|SHIFT', key = 't', action = wezterm.action.EmitEvent('harness-pick-agent') },
+        { mods = 'SUPER|SHIFT', key = 't', action = wezterm.action.EmitEvent('harness-open-shell-here') },
         -- The file pickers moved off SUPER|SHIFT g/e to make room for the
         -- above. Nothing else wanted SUPER|ALT g/e.
         { mods = 'SUPER|ALT', key = 'e', action = wezterm.action.EmitEvent('file-picker-workspace') },
