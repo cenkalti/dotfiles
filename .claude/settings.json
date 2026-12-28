@@ -55,7 +55,7 @@
   "disableAgentView": true,
   "statusLine": {
     "type": "command",
-    "command": "agent statusline"
+    "command": "harness statusline"
   },
   "enabledPlugins": {
     "antithesis@antithesis": true,

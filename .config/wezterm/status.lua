@@ -7,7 +7,7 @@ local function cwd_basename(cwd_uri)
     return cwd:match('([^/]+)/*$') or ''
 end
 
--- The agent's handle, from the harness_handle user var that `agent attach-pane`
+-- The agent's handle, from the harness_handle user var that `harness attach-pane`
 -- tags on the pane it attaches (muxer.WriteAgentVars, or WriteRemoteAgentVars
 -- for an agent on another machine, where the value is host-qualified). Empty
 -- for any pane that is not an agent's.

@@ -56,7 +56,7 @@ end
 -- The script resolves it from the pane's own tmux session instead, and it is the
 -- same script lazygit's `o` runs, so "which editor serves this pane" has one
 -- answer rather than two that can disagree. It also handles the no-editor-yet
--- case (it creates the tool window through `agent tool-argv`), which is why the
+-- case (it creates the tool window through `harness tool-argv`), which is why the
 -- spawn_tab fallback is gone from here.
 local function open_file(_, pane, root, rel_path)
     if not pane then
