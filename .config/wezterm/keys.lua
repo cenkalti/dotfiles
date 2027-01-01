@@ -60,6 +60,10 @@ function M.setup(config)
         { mods = 'SUPER', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-agent') },
         { mods = 'SUPER|SHIFT', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-new-agent') },
         { mods = 'SUPER', key = 'b', action = wezterm.action.EmitEvent('harness-show-browser') },
+        -- ⌘⇧S saves this window's tabs under ~/.harness/tabs; ⌘⇧O picks a
+        -- saved set and opens the tabs of it that are missing.
+        { mods = 'SUPER|SHIFT', key = 's', action = wezterm.action.EmitEvent('harness-save-tabs') },
+        { mods = 'SUPER|SHIFT', key = 'o', action = wezterm.action.EmitEvent('harness-pick-tabs') },
         -- ⌘.: jump to the first agent tab with a 🔔, else the first with a ✅.
         { mods = 'SUPER', key = '.', action = wezterm.action.EmitEvent('harness-jump-attention') },
         -- ⌘G / ⌘E / ⌘T open lazygit, nvim and a shell for the agent in the
@@ -174,7 +178,7 @@ function M.setup(config)
         -- binary does not exist any more (the spawn failed with ENOENT), and
         -- the duplicate key silently shadowed the shell escape hatch above,
         -- since a later entry wins. Rebind it on a free key to bring it back —
-        -- of the letters, SUPER|SHIFT b/c/d/f/h/i/j/k/l/m/o/p/q/r/s/u/v/x/z
+        -- of the letters, SUPER|SHIFT b/c/d/f/h/i/j/k/l/m/p/q/r/u/v/x/z
         -- are all unused.
 
         -- Close current tab: skip confirmation for an agent's tab, or when the
