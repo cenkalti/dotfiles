@@ -1,4 +1,6 @@
-sync_address = "https://atuin.cenkalti.com"
+# atuin.cenkalti.com is a Teleport app (2027-01-01). arch reaches the server
+# on this loopback port directly; laptops run `tsh proxy app atuin --port 18888`.
+sync_address = "http://127.0.0.1:18888"
 sync_frequency = "5m"
 search_mode = "skim"
 
