@@ -50,6 +50,11 @@ config.enable_scroll_bar = true
 config.window_decorations = 'RESIZE'
 config.harfbuzz_features = { 'calt=1', 'clig=1', 'liga=1' }
 config.warn_about_missing_glyphs = false
+-- Unicode 14 width rules, so an emoji + VS16 (U+FE0F) is two columns, as tmux
+-- (variation-selector-always-wide, on by default) and Claude Code count it. At
+-- the default (9) WezTerm draws it in one, every later cell on the line lands
+-- one column off tmux's grid, and the screen garbles until a full redraw.
+config.unicode_version = 14
 config.window_padding = { top = 0, left = 0 }
 
 package.path = wezterm.home_dir .. '/projects/harness/wezterm/?.lua;' .. package.path
