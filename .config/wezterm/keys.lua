@@ -60,7 +60,7 @@ function M.setup(config)
         { mods = 'SUPER', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-agent') },
         { mods = 'SUPER|SHIFT', key = 'y', action = wezterm.action.EmitEvent('harness-pane-to-new-agent') },
         { mods = 'SUPER', key = 'b', action = wezterm.action.EmitEvent('harness-show-browser') },
-        -- ⌘⇧S saves this window's tabs under ~/.harness/tabs; ⌘⇧O picks a
+        -- ⌘⇧S saves every workspace's tabs under ~/.harness/tabs; ⌘⇧O picks a
         -- saved set and opens the tabs of it that are missing.
         { mods = 'SUPER|SHIFT', key = 's', action = wezterm.action.EmitEvent('harness-save-tabs') },
         { mods = 'SUPER|SHIFT', key = 'o', action = wezterm.action.EmitEvent('harness-pick-tabs') },
