@@ -5,11 +5,9 @@ vim.diagnostic.config({
     underline = true,
     update_in_insert = false,
     jump = {
-        float = {
-            source = true,
-            border = 'rounded',
-            close_events = { 'BufLeave', 'CursorMoved', 'InsertEnter' },
-        },
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+        end,
     },
     float = {
         source = true,
